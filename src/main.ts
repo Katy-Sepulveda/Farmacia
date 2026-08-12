@@ -1,21 +1,30 @@
-import{ Compra, EstadoCompras}from './modelos/compra';
 
 
-const compra: Compra [] = [
-  {
-    id: '1',
-    estado: EstadoCompras.PENDIENTE,
-    fecha: new Date('2026-08-02'),
-    total: 100,
-    medicamentos: 'Paracetamol',
-    cantidadMecamentos: 1,
-    },
-  {
-    id: '2',
-    estado: EstadoCompras.PAGADO,
-    fecha: new Date('2026-08-03'),
-    total: 200,
-    medicamentos: 'Ibuprofeno',
-    cantidadMecamentos: 2,
-  },
-];
+import './styles/global.css';
+
+import { MedicationService} from './services/medication.service';
+import { MedicationBoardView } from './views/MedicationBoard.view';
+
+//import {PurchaseStatus,type Availability, type PrescriptionPolicy, type Medication} from './models';
+
+
+async function bootstrap(): Promise<void> {
+  const view = new MedicationService();
+  try {
+    view.medicationLoading();
+    const medications = await MedicationService.getMedications();
+
+    if(medications.length === 0) {
+      view.medicationEmpty();
+      return;
+    } 
+    view.renderMedicationCards(medications);
+  } catch (error) {
+    console.error('Error al inicioalizar medications data:', error);
+    const errorMessage = 
+      error instanceof Error ? error.message : 'Error al caragr los medicamentos';
+    view.medicationError(errorMessage, () => bootstrap());
+  }
+}
+
+await bootstrap(); 
