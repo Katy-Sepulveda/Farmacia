@@ -1,8 +1,7 @@
 import type { Medication } from "../../models";
 import { PurchaseStatus } from "../../models";
-//import { renderIcon  as renderGenericIcon } from "../../utils/icon.utils";
 
-function renderIcon(): HTMLElement {
+function createMedicationIcon(): HTMLElement {
     const icon = document.createElement('span');
     icon.textContent = '💊';
     icon.className = 'medication-icon';
@@ -91,7 +90,7 @@ export function createMedicationCardElement(medication: Medication): HTMLElement
         const subtitle = document.createElement('p');
         subtitle.textContent = medication?.laboratory ?? 'Laboratorio no informado';
 
-        const icon = renderIcon();
+        const icon = createMedicationIcon();
 
         article.appendChild(icon);
         article.appendChild(title);
@@ -105,7 +104,7 @@ export function createMedicationCardElement(medication: Medication): HTMLElement
     const fallbackArticle = document.createElement("article");
     fallbackArticle.className = "card border-0 shadow-sm p-3";
 
-    const icon = renderIcon();
+    const icon = createMedicationIcon();
     const message = document.createElement("p");
     message.textContent = "No se puede cargar este medicamento.";
 

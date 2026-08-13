@@ -31,7 +31,7 @@ export class MedicationService {
             medications: String(item.medications),
             activeIngredient: String(item.activeIngredient),
             dose: String(item.dose),
-            laboratory: item.laboratory ? String(item.laboratory) : undefined, 
+            laboratory: item.laboratory ? String(item.laboratory) : undefined,
             presentation: String(item.presentation),
             description: String(item.description),
             status: item.status as PurchaseStatus,
@@ -39,12 +39,18 @@ export class MedicationService {
             availability: Boolean(item.availability),
             availableQuantity: Number(item.availableQuantity),
             prescriptionPolicy: Boolean(item.prescriptionPolicy),
-            onSale:Boolean(item.onSale),
+            expiration: item.expiration ? new Date(item.expiration) : new Date(),
+            onSale: Boolean(item.onSale),
             price: Number(item.price),
-            originalPrice: item.originalPrice !== undefined ? Number(item.originalPrice) : undefined,   
+            originalPrice: item.originalPrice !== undefined ? Number(item.originalPrice) : undefined,
         }));
     }
-    
+
+    static async getMedications(
+        delayMs: number = APP_CONFIG.SIMULATED_NETWORK_DELAY_MS,
+    ): Promise<Medication[]> {
+        return this.getAllMedication(delayMs);
+    }
 
     static getFeaturedMedicine(medications: Medication[]): Medication| null {
         if(!medications || medications.length === 0) {

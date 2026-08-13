@@ -1,8 +1,5 @@
 
 import type { Medication } from "../../models";
-import { renderIcon } from '../../utils/icon.utils';
-import { Pill, FileText, Truck, ShieldCheck } from 'lucide'; //npm install lucide
-
 
 export function createSalesBanner(medication : Medication): HTMLElement{
     const container = document.createElement('section');

@@ -1,12 +1,10 @@
 import type { Medication } from '../models';
 import { createMedicationCardElement } from '../components/MedicationsCard';
-import { createErrorView, createOutOfStockView } from '../components/StateViews/StateViews';
+import { createErrorView } from '../components/StateViews/StateViews';
 import { createOfferAlertFormElement } from '../components/OfferAlert/OfferAlert';
 
-
-import{MedicationService} from '../services/medication.service';
-import {createSalesBanner} from '../components/SalesBanner/SalesBanner';
-import { createBannerSkeletonElement, createMedicationCardSkeleton} from'../components/LoadingSkeleton/LoadingSkeleton';
+import { MedicationService } from '../services/medication.service';
+import { createSalesBanner } from '../components/SalesBanner/SalesBanner';
 
 
 export class MedicationBoardView {
@@ -53,12 +51,17 @@ export class MedicationBoardView {
             this.medicationCounter.innerHTML =  '0 medicamentos disponibles';
         }
         if (this.medicationsContainer){
-            this.medicationsContainer.replaceChildren()
+            this.medicationsContainer.replaceChildren();
         }
         if(this.bannerContainer){
             this.bannerContainer.replaceChildren();
         }
     }
+
+    medicationEmpty(): void {
+        this.medicationsEmpty();
+    }
+
     medicationError(message : string, onRetry?: () => void): void{
         if(this.medicationCounter){
             this.medicationCounter.textContent = '0 medicamentos disponibles';
@@ -76,29 +79,32 @@ export class MedicationBoardView {
     renderMedicationCards(medications: Medication[]): void {
         if(!this.medicationsContainer) {
             console.error(
-            '[Farmacia] Error crítco, no se encontró "#contenedor-medications"');
+            '[Farmacia] Error crítco, no se encontró');
             return;
         }
         this.medicationsContainer.replaceChildren(...medications.map((m) => createMedicationCardElement(m)));
 
         if (this.medicationCounter){
-            this.medicationCounter.innerHTML = '<span>${medications.length} medicamentos disponibles</span>';
+            this.medicationCounter.innerHTML = `<span>${medications.length} medicamentos disponibles</span>`;
         }
+
+        const featuredMedication = MedicationService.getFeaturedMedicine(medications);
+        this.setupMedicationClick(medications, featuredMedication);
     }
     
     renderSalesBanner(medications: Medication[]) : void{
-    const salesBanner = MedicationService.getSalesMedications(medications);
-    if(this.bannerContainer && salesBanner) {
-        try{
-            const bannerElement = createSalesBanner(salesBanner);
-            this.bannerContainer.replaceChildren(bannerElement);
-        }catch (error)
-        {
-            console.error('[Farmacia] Error al renderizar el banner' , error);
-            this.bannerContainer.replaceChildren();
+        const salesBanner = MedicationService.getFeaturedMedicine(medications);
+        if(this.bannerContainer && salesBanner) {
+            try{
+                const bannerElement = createSalesBanner(salesBanner);
+                this.bannerContainer.replaceChildren(bannerElement);
+            }catch (error)
+            {
+                console.error('[Farmacia] Error al renderizar el banner' , error);
+                this.bannerContainer.replaceChildren();
+            }
         }
     }
-}
 
 private setupMedicationClick(medications: Medication[], salesBanner : Medication | null): void {
     const handleMedicationClick = (event: Event) =>{
