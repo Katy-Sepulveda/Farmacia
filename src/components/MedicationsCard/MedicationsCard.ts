@@ -1,109 +1,117 @@
 import type { Medication } from "../../models";
 import { PurchaseStatus } from "../../models";
-import type { Availability } from '../models/Purchase.models';
-import { renderIcon } from '../../utils/icon.utils';
-import {
-    CalendarCheck, CheckCircle, Pill, FileText, ShieldCheck, HeartPulse, Truck } from 'lucide';
+//import { renderIcon  as renderGenericIcon } from "../../utils/icon.utils";
 
-/*const pillIcon = Pill({ width: 20, height: 20, color: '#0d6efd' });
-const syrupIcon = Syrup({ width: 20, height: 20, color: '#0d6efd' });
-const prescriptionIcon = FileText({ width: 20, height: 20, color: '#0d6efd' });
-const calendarIcon = CalendarCheck({ width: 20, height: 20, color: '#0d6efd' });
-const checkIcon = CheckCircle({ width: 20, height: 20, color: '#0d6efd' });
-const shieldIcon = ShieldCheck({ width: 20, height: 20, color: '#0d6efd' });
-const heartIcon = HeartPulse({ width: 20, height: 20, color: '#0d6efd' });
-const truckIcon = Truck({ width: 20, height: 20, color: '#0d6efd' }); */
-REVISAR--REVISAR--REVISAR--REVISAR--REVISAR--REVISAR--REVISAR--REVISAR--REVISAR--REVISAR--REVISAR--
+function renderIcon(): HTMLElement {
+    const icon = document.createElement('span');
+    icon.textContent = '💊';
+    icon.className = 'medication-icon';
+    return icon;
+}
 
-const formatMoney= (value: number): string => new Intl.NumberFormat('es-CL', {
-    style: 'currency',
-    currency: 'CLP',
+const formatMoney = (value: number): string =>
+  new Intl.NumberFormat("es-CL", {
+    style: "currency",
+    currency: "CLP",
     maximumFractionDigits: 0,
-}).format(value);
+  }).format(value);
 
-//estado de la compra
 const getStatusLabel = (status?: PurchaseStatus): string => {
-    switch (status) {
-        case PurchaseStatus.PAID:
-            return 'Pagado';
-        case PurchaseStatus.SHIPPED:
-            return 'Enviado';
-        case PurchaseStatus.DELIVERED:
-            return 'Entregado';
-        case PurchaseStatus.CANCELLED:
-            return 'Cancelado';
-        default:
-            return 'Por confirmar';
-        };
-}
+  switch (status) {
+    case PurchaseStatus.PAID:
+      return "Pagado";
+    case PurchaseStatus.SHIPPED:
+      return "Enviado";
+    case PurchaseStatus.DELIVERED:
+      return "Entregado";
+    case PurchaseStatus.CANCELLED:
+      return "Cancelado";
+    default:
+      return "Por confirmar";
+  }
+};
 
-// estado del medicamento
 function hasStock(medication: Medication): boolean {
-    const availability =
-        typeof medication.availability === 'boolean'
-        ? medication.availability
-        : medication.availability === 'in_stock';
-
-    return availability && medication.availableQuantity > 0;
+  return Boolean(medication.availability) && medication.availableQuantity > 0;
 }
-// con receta medica
+
 function requiresPrescription(medication: Medication): boolean {
-    return medication.prescriptionPolicy;
+  return medication.prescriptionPolicy;
 }
 
-//HTML
 export function generateMedicationCardHTML(medication: Medication): string {
-    if(!medication) {
-        return '<p>Información de medicamento no disponible</p>';
-    }
-    return '<article></article>';
+  if (!medication) {
+    return "<p>Información de medicamento no disponible</p>";
+  }
 
-    
-    const config = getStatusConfig (medication.status);
-    const title = medication.medications || ' nombre del medicamento';
-    const id = medication.id || 'desconocido';
-    const description = medication.description || 'Descripción pendiente';
-    const laboratory = medication.laboratory || 'laboratorio desconocido';
-    const ingredient = medication.activeIngredient || ' Ingrediente activo desconocido';
-    const available = medication.availableQuantity || 'Cantidad no disponible';
-    const presentation = medication.presentation || 'Presentación no disponible';
-    const image = medication.imageUrl || '/images/portada.png';
-    const prescription = medication.prescriptionPolicy ;
-    const price = medication.price || ' Precio desconocido';
+  const title = medication.medications || "Medicamento sin nombre";
+  const id = medication.id || "desconocido";
+  const description = medication.description || "Descripción pendiente";
+  const laboratory = medication.laboratory || "Laboratorio no informado";
+  const ingredient = medication.activeIngredient || "Ingrediente activo desconocido";
+  const available = medication.availableQuantity ?? 0;
+  const presentation = medication.presentation || "Presentación no disponible";
+  const image = medication.imageUrl || "/images/portada.png";
+  const prescriptionRequired = requiresPrescription(medication);
+  const statusLabel = getStatusLabel(medication.status);
+  const price = formatMoney(medication.price ?? 0);
 
-    return ' HTML ';
+  return `
+    <article class="medication-card card shadow-sm border-0 h-100" data-id="${id}">
+      <img src="${image}" alt="${title}" class="card-img-top medication-image" />
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h3 class="h6 mb-0">${title}</h3>
+          <span class="badge ${hasStock(medication) ? "bg-success" : "bg-secondary"}">
+            ${hasStock(medication) ? "En stock" : "Sin stock"}
+          </span>
+        </div>
 
+        <p class="mb-1"><strong>Ingrediente:</strong> ${ingredient}</p>
+        <p class="mb-1"><strong>Presentación:</strong> ${presentation}</p>
+        <p class="mb-1"><strong>Laboratorio:</strong> ${laboratory}</p>
+        <p class="mb-1"><strong>Disponibles:</strong> ${available}</p>
+        <p class="mb-1"><strong>Estado:</strong> ${statusLabel}</p>
+        <p class="mb-1"><strong>Precio:</strong> ${price}</p>
+        <p class="mb-1"><strong>Receta:</strong> ${prescriptionRequired ? "Requiere receta" : "Sin receta"}</p>
+        <p class="text-muted small">${description}</p>
+      </div>
+    </article>
+  `;
 }
 
-export function createMedicationCardElement(medication : Medication) : HTMLElement{
-    try{
-        const medDiv = document.createElement('div');
-        medDiv.innerHTML = generateMedicationCardHTML(medication).trim();
-        const element = medDiv.firstElementChild as HTMLElement | null;
+export function createMedicationCardElement(medication: Medication): HTMLElement {
+  try {
+    const article = document.createElement('article');
+        article.className = 'medication-card';
 
-        if(!element){
-            throw new Error(' No se genera tarjeta');
-        }
-        return element;
-    }catch (error){
-        let medicationId = 'desconocido';
-        try{
-            medicationId = String(medication?.id ?? 'desconocido');
-        } catch {
+        const title = document.createElement('h3');
+        title.textContent = medication?.medications ?? 'Medicamento sin nombre';
 
-        }
-        console.error('[Medication]  Error al crear la tarjeta del medicamento (${medicationId}) : ',
-        error);
-        
-        const fallbackArticle  = document.createElement('article');
-        fallbackArticle.className = '';
+        const subtitle = document.createElement('p');
+        subtitle.textContent = medication?.laboratory ?? 'Laboratorio no informado';
 
-        const icon = renderIcon ();
-        fallbackArticle.innerHTML = '
-        ${icon}
-        <p>No se puede cargar este medicamento.</p>  ';
+        const icon = renderIcon();
 
-        return fallbackArticle ;
-    }
-    
+        article.appendChild(icon);
+        article.appendChild(title);
+        article.appendChild(subtitle);
+
+        return article;
+  } catch (error) {
+    const medicationId = String(medication?.id ?? "desconocido");
+    console.error(`[Farmacia] Error al crear la tarjeta del medicamento (${medicationId}):`, error);
+
+    const fallbackArticle = document.createElement("article");
+    fallbackArticle.className = "card border-0 shadow-sm p-3";
+
+    const icon = renderIcon();
+    const message = document.createElement("p");
+    message.textContent = "No se puede cargar este medicamento.";
+
+    fallbackArticle.appendChild(icon);
+    fallbackArticle.appendChild(message);
+
+    return fallbackArticle;
+  }
 }

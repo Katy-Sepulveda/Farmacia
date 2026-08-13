@@ -21,7 +21,7 @@ export interface Medication {
     availableQuantity: number;
     prescriptionPolicy:boolean;
     status: PurchaseStatus;
-    
+    expirationdate: Date;
     onSale?: boolean;
     price: number;
     originalPrice?: number;

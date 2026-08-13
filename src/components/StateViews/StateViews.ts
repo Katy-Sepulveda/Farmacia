@@ -1,4 +1,4 @@
-//Listo
+
 
 export function createErrorView(
     message: string = 'Ocurrió un problema al cargar el carrito.',

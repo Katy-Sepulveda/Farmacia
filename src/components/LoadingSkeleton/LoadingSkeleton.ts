@@ -1,9 +1,3 @@
-//Banner de ofertas destacado
-/*export function createBannerSkeletonElement(): HTMLElement {
-    const skeleton = document.createElement ('div')
-    skeleton.className = ''
-}*/
-
 export function createBannerSkeletonElement(): HTMLElement {
     const skeleton = document.createElement('div');
     skeleton.className = 'skeleton-card p-4 rounded-4 mb-4';
