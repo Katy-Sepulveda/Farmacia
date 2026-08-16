@@ -1,5 +1,5 @@
 import { type Medication, PurchaseStatus } from '../models';
-import { APP_CONFIG } from '../config/App.config';
+import { APP_CONFIG } from '../config/app.config';
 
 export class MedicationService {
     private static DATA_URL = APP_CONFIG.MEDICATIONS_DATA_URL;

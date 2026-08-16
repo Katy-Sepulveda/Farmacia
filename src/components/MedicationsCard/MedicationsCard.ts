@@ -3,7 +3,7 @@ import { PurchaseStatus } from "../../models";
 
 function createMedicationIcon(): HTMLElement {
     const icon = document.createElement('span');
-    icon.textContent = '💊';
+    icon.textContent = '';
     icon.className = 'medication-icon';
     return icon;
 }
@@ -82,21 +82,60 @@ export function generateMedicationCardHTML(medication: Medication): string {
 export function createMedicationCardElement(medication: Medication): HTMLElement {
   try {
     const article = document.createElement('article');
-        article.className = 'medication-card';
+    article.className = 'medication-card';
 
-        const title = document.createElement('h3');
-        title.textContent = medication?.medications ?? 'Medicamento sin nombre';
+    const image = document.createElement('img');
+    image.src = medication?.imageUrl || '/images/portada.png';
+    image.alt = medication?.medications ?? 'Medicamento';
+    image.className = 'medication-image';
 
-        const subtitle = document.createElement('p');
-        subtitle.textContent = medication?.laboratory ?? 'Laboratorio no informado';
+    const body = document.createElement('div');
+    body.className = 'p-4';
 
-        const icon = createMedicationIcon();
+    const title = document.createElement('h3');
+    title.textContent = medication?.medications ?? 'Medicamento sin nombre';
+    title.className = 'mb-2 text-lg font-bold text-slate-900';
 
-        article.appendChild(icon);
-        article.appendChild(title);
-        article.appendChild(subtitle);
+    const subtitle = document.createElement('p');
+    subtitle.textContent = medication?.laboratory ?? 'Laboratorio no informado';
+    subtitle.className = 'mb-2 text-sm text-slate-500';
 
-        return article;
+    const price = document.createElement('p');
+    const priceValue = typeof medication?.price === 'number'
+      ? `${new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' }).format(medication.price)}`
+      : 'Precio no informado';
+    price.textContent = priceValue;
+    price.className = 'mb-3 text-base font-semibold text-emerald-700';
+
+    const stock = document.createElement('span');
+    const inStock = Boolean(medication?.availability) && Number(medication?.availableQuantity ?? 0) > 0;
+    stock.textContent = inStock ? 'En stock' : 'Agotado';
+    stock.className = inStock
+      ? 'inline-block rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800'
+      : 'inline-block rounded-full bg-red-100 px-2.5 py-1 text-xs font-semibold text-red-700';
+
+    const buyButton = document.createElement('button');
+    buyButton.type = 'button';
+    buyButton.textContent = inStock ? 'Comprar' : 'Agotado';
+    buyButton.disabled = !inStock;
+    buyButton.className = inStock
+      ? 'mt-4 w-full rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700'
+      : 'mt-4 w-full rounded-xl bg-slate-200 px-4 py-2 text-sm font-semibold text-slate-500 cursor-not-allowed';
+
+    const icon = createMedicationIcon();
+    icon.style.display = 'none';
+
+    body.appendChild(title);
+    body.appendChild(subtitle);
+    body.appendChild(price);
+    body.appendChild(stock);
+    body.appendChild(buyButton);
+
+    article.appendChild(image);
+    article.appendChild(icon);
+    article.appendChild(body);
+
+    return article;
   } catch (error) {
     const medicationId = String(medication?.id ?? "desconocido");
     console.error(`[Farmacia] Error al crear la tarjeta del medicamento (${medicationId}):`, error);

@@ -110,14 +110,15 @@
     "laboratory": "Genfar",
     "presentation": "Tabletas",
     "description": "Analgésico potente para dolor intenso que requiere control médico.",
-    "imageUrl": "http://localhost:5173/images/ketorolaco.jpg",
-    "availability": true,
-    "availableQuantity": 12,
+    "imageUrl": "http://localhost:5173/images/ketorolaco-mintlab.jpg",
+    "availability":false,
+    "availableQuantity": 0,
     "prescriptionPolicy": true,
     "status": "PAID",
     "expiration": "2027-04-30",
     "price": 1750,
-    "onSale": false
+    "originalPrice":2790,
+    "onSale": true
     },
     {
     "id": 8,
