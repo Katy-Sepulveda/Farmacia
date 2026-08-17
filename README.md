@@ -1,33 +1,53 @@
 # Farmacia Frontend
 
-Proyecto frontend de ejemplo para una farmacia que muestra una lista de compras usando TypeScript y Vite.
+Frontend de una farmacia que muestra un catálogo de medicamentos, ofertas destacadas y un formulario para alertas de promociones.
 
 ## Descripción
 
-Este proyecto es un frontend básico que carga datos de compras en memoria y los prepara para mostrarse en la aplicación. Está pensado como una base para construir una interfaz más completa de farmacia.
+Este proyecto está desarrollado con TypeScript y Vite para simular una tienda farmacéutica moderna. Carga medicamentos desde un archivo JSON, renderiza tarjetas con información del producto, muestra un banner de oferta y permite enviar un formulario de solicitud de información por correo.
+
+## Funcionalidades
+
+- Catálogo de medicamentos con imagen, precio, disponibilidad y detalle.
+- Banner promocional con producto destacado.
+- Formulario de alerta de ofertas.
+- Validación de nombre y correo electrónico.
+- Mensaje de éxito tras enviar el formulario.
+- Estilo visual con enfoque farmacéutico usando Tailwind CSS y CSS propio.
 
 ## Estructura del proyecto
 
-- `index.html` - Página principal que carga el archivo `src/main.ts`.
-- `package.json` - Configuración de scripts y dependencias del proyecto.
-- `tsconfig.json` - Configuración de TypeScript.
-- `src/main.ts` - Entrada del frontend donde se define y manipula la lista de compras.
-- `src/style.css` - Estilos globales del proyecto.
-- `src/modelos/compra.ts` - Modelo `Compra` y enum `EstadoCompras`.
-
-## Estructura detallada
-
-```
+```text
 farmacia-frontend/
 ├── index.html
 ├── package.json
 ├── tsconfig.json
 ├── public/
+│   └── data/
+│       └── medications.json
 ├── src/
-│   ├── main.ts
-│   ├── style.css
-│   └── modelos/
-│       └── compra.ts
+│   ├── components/
+│   │   ├── LoadingSkeleton/
+│   │   ├── MedicationsCard/
+│   │   ├── OfferAlert/
+│   │   ├── SalesBanner/
+│   │   └── StateViews/
+│   ├── config/
+│   │   └── app.config.ts
+│   ├── models/
+│   │   ├── Purchase.models.ts
+│   │   └── index.ts
+│   ├── services/
+│   │   └── medication.service.ts
+│   ├── styles/
+│   │   └── global.css
+│   ├── utils/
+│   ├── views/
+│   │   └── MedicationBoard.view.ts
+│   └── main.ts
+├── tests/
+├── README.md
+└── vite.config.*
 ```
 
 ## Tecnologías usadas
@@ -36,39 +56,73 @@ farmacia-frontend/
 - Vite
 - HTML
 - CSS
+- Tailwind CSS
+- Bootstrap Icons
+- Bootstrap
 
 ## Scripts disponibles
 
-- `npm run dev` - Ejecuta el servidor de desarrollo de Vite.
-- `npm run build` - Compila el proyecto con TypeScript y construye el bundle de producción.
-- `npm run preview` - Previsualiza el build de producción.
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
 
-## Instalación y ejecución
+## Cómo ejecutar
 
-1. Abre una terminal en la carpeta del proyecto.
-2. Ejecuta:
+1. Instala las dependencias:
 
 ```bash
 npm install
 ```
 
-3. Inicia el servidor de desarrollo:
+2. Inicia el entorno de desarrollo:
 
 ```bash
 npm run dev
 ```
 
-4. Abre la URL que indique Vite (por defecto `http://localhost:5173`).
+3. Abre la URL indicada por Vite, normalmente:
 
-## Contenido principal
+```text
+http://localhost:5173
+```
 
-- `src/main.ts` contiene la lista de compras de ejemplo (`compraList`) y la lógica para generar el contenido del frontend.
-- `src/modelos/compra.ts` define el tipo `Compra` y el enum `EstadoCompras` con estados como `PENDIENTE`, `PAGADO`, `ENVIADO`, `ENTREGADO` y `CANCELADO`.
+## Datos del proyecto
 
-## Cómo ampliar el proyecto
+Los medicamentos se cargan desde:
 
-- Agregar renderizado dinámico al DOM para mostrar `compraList`.
-- Crear componentes o funciones para filtrar compras por estado.
-- Añadir formularios para crear, editar o eliminar compras.
-- Conectar con una API o backend real para persistencia.
+- `public/data/medications.json`
+
+El servicio responsable de consultar la información está en:
+
+- `src/services/medication.service.ts`
+
+## Modelo principal
+
+El modelo de medicamentos se define en:
+
+- `src/models/Purchase.models.ts`
+
+Incluye propiedades como:
+
+- nombre del medicamento
+- principio activo
+- dosis
+- presentación
+- precio
+- disponibilidad
+- fecha de expiración
+- estado de compra
+
+## Observaciones
+
+El proyecto está pensado como una base visual y funcional para una farmacia online, con posibilidad de ampliarse con:
+
+- carrito de compras
+- filtros por categoría o precio
+- búsqueda por medicamento
+- backend real
+- autenticación de usuarios
 
