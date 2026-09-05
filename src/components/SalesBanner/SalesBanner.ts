@@ -6,7 +6,7 @@ export function createSalesBanner(medication : Medication): HTMLElement{
     container.className = 'sales-banner';
 
     const title =medication.medications || 'Medicamento en oferta';
-    const imageUrl = medication.imageUrl || 'images/default-medication.png';
+    const imageUrl = medication.imageUrl || 'http://localhost:5173/images/blanco.jpg' ||'images/default-medication.png';
     const precio = medication.price
     ? `Precio ${new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' }).format(medication.price)}`
     : 'Precio no disponible';

@@ -50,14 +50,16 @@ export function generateMedicationCardHTML(medication: Medication): string {
   const ingredient = medication.activeIngredient || "Ingrediente activo desconocido";
   const available = medication.availableQuantity ?? 0;
   const presentation = medication.presentation || "Presentación no disponible";
-  const image = medication.imageUrl || "/images/portada.png";
+  const imageUrl = medication.imageUrl  || 'http://localhost:5173/images/blanco.jpg' ||'Imagen del medicamento no disponible';
+  
+
   const prescriptionRequired = requiresPrescription(medication);
   const statusLabel = getStatusLabel(medication.status);
   const price = formatMoney(medication.price ?? 0);
 
   return `
     <article class="medication-card card shadow-sm border-0 h-100" data-id="${id}">
-      <img src="${image}" alt="${title}" class="card-img-top medication-image" />
+    <img src="${imageUrl}" alt="${title}" class="card-img-top" onerror="this.src='http://localhost:5173/images/blanco.jpg'";>
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-2">
           <h3 class="h6 mb-0">${title}</h3>
@@ -85,19 +87,19 @@ export function createMedicationCardElement(medication: Medication): HTMLElement
     article.className = 'medication-card';
 
     const image = document.createElement('img');
-    image.src = medication?.imageUrl || '/images/portada.png';
+    image.src = medication?.imageUrl || 'http://localhost:5173/images/blanco.jpg' ||'Imagen del medicamento no disponible';
     image.alt = medication?.medications ?? 'Medicamento';
     image.className = 'medication-image';
 
-    const body = document.createElement('div');
+    const body = document.createElement('div')
     body.className = 'p-4';
 
     const title = document.createElement('h3');
-    title.textContent = medication?.medications ?? 'Medicamento sin nombre';
+    title.textContent = medication?.medications ||'Medicamento sin nombre';
     title.className = 'mb-2 text-lg font-bold text-slate-900';
 
     const subtitle = document.createElement('p');
-    subtitle.textContent = medication?.laboratory ?? 'Laboratorio no informado';
+    subtitle.textContent = medication?.laboratory || 'Laboratorio inexistente';
     subtitle.className = 'mb-2 text-sm text-slate-500';
 
     const price = document.createElement('p');
@@ -108,7 +110,7 @@ export function createMedicationCardElement(medication: Medication): HTMLElement
     price.className = 'mb-3 text-base font-semibold text-emerald-700';
 
     const stock = document.createElement('span');
-    const inStock = Boolean(medication?.availability) && Number(medication?.availableQuantity ?? 0) > 0;
+    const inStock = Number(medication?.availableQuantity ?? 0) > 0;
     stock.textContent = inStock ? 'En stock' : 'Agotado';
     stock.className = inStock
       ? 'inline-block rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800'

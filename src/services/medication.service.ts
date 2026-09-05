@@ -28,24 +28,28 @@ export class MedicationService {
 
     return rawData.map((item: any) => ({
             id: String(item.id),
-            medications: String(item.medications),
+            medications: String(item.medicationName),
             activeIngredient: String(item.activeIngredient),
             dose: String(item.dose),
-            laboratory: item.laboratory ? String(item.laboratory) : undefined,
+            laboratory: item.laboratory ?? 'Laboratorio no informado',
+            //laboratory: String(item.laboratory) ||  'Laboratorio no informado ',
             presentation: String(item.presentation),
             description: String(item.description),
             status: item.status as PurchaseStatus,
-            imageUrl: String(item.imageUrl),
+            imageUrl: item.imageUrl && item.imageUrl !== 'http://localhost:5173/images/blanco.jpg' ? item.imageUrl : undefined,
             availability: Boolean(item.availability),
-            availableQuantity: Number(item.availableQuantity),
+            availableQuantity: Number(item.availableMedication ?? 0),
             prescriptionPolicy: Boolean(item.prescriptionPolicy),
             expiration: item.expiration ? new Date(item.expiration) : new Date(),
             onSale: Boolean(item.onSale),
-            price: Number(item.price),
-            originalPrice: item.originalPrice !== undefined ? Number(item.originalPrice) : undefined,
+            price: Number(item.totalPrice),
+            originalPrice: item.totalPrice !== undefined ? Number(item.totalPrice) : undefined,
+            
+
         }));
     }
 
+    
     static async getMedications(
         delayMs: number = APP_CONFIG.SIMULATED_NETWORK_DELAY_MS,
     ): Promise<Medication[]> {
